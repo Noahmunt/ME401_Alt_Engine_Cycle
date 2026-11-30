@@ -1,0 +1,100 @@
+STIRLING MODEL — Schmidt (isothermal) analysis + regenerator effectiveness loss
+ME 401 Alternative Engine Cycles | Context summary for technical report
+
+PURPOSE
+  Find the most efficient Stirling engine geometry that makes a fixed 60 kW,
+  then convert its efficiency into a fuel cost to compare against the Otto
+  and Brayton engines.
+
+PROCESS
+  1. Set fixed inputs: power, mean pressure, rpm, temperatures, gas,
+     regenerator effectiveness, size limit.
+  2. Sweep design variables (swept volume ratio, dead volumes) with nested
+     FOR loops.
+  3. For each design, run the Schmidt analysis at unit size:
+     volumes -> pressure -> work -> heat.
+  4. Add the regenerator loss to the heat input; compute efficiency.
+  5. Scale the engine to 60 kW (one equation, no iteration).
+  6. Pick the highest-efficiency design under the size cap; plot efficiency
+     vs size.
+  7. Sensitivity studies on heater temperature and regenerator effectiveness.
+  8. Multiply by burner/preheater efficiency -> fuel-to-shaft efficiency ->
+     fuel cost.
+
+ASSUMPTIONS
+  - Alpha layout, two pistons, sinusoidal motion
+  - Compression space and cooler at T_cold; expansion space and heater at
+    T_hot; regenerator at log-mean temperature
+  - Uniform pressure, ideal gas, constant gas mass
+
+GOVERNING EQUATIONS (volumes as fractions of hot swept volume)
+  T_r   = (T_h - T_k) / ln(T_h / T_k)
+  V_c   = x_clc*kappa + 0.5*kappa*(1 + cos(theta))
+  V_e   = x_cle + 0.5*(1 + cos(theta + alpha))
+  S     = V_c/T_k + x_k/T_k + x_r/T_r + x_h/T_h + V_e/T_h
+  M     = p_mean / (R * mean(1/S))
+  p     = M*R / S
+  W     = loop(p dV_c) + loop(p dV_e)
+  Q_h   = loop(p dV_e)
+  With a perfect regenerator W/Q_h = Carnot (1 - T_k/T_h); all efficiency
+  loss comes from the regenerator term.
+
+REGENERATOR LOSS (Martini isothermal second-order approach)
+  m_hot   = p*(x_h + V_e) / (R*T_h)
+  dm      = max(m_hot) - min(m_hot)
+  Q_regen = dm * cp * (T_h - T_k)
+  Q_rloss = (1 - eps) * Q_regen
+  eta     = W / (Q_h + Q_rloss)
+  Optional: eps from NTU = St*A_wg/(2A), St = 0.46*Re^-0.4/Pr (Kays & London
+  mesh), eps = NTU/(1 + NTU).
+
+SIZING TO FIXED POWER
+  V_swe  = (P_target/N_units) / (f * p_mean * W_hat),  W_hat = W/p_mean
+  V_size = N_units * V_swe * (1 + kappa)
+
+INPUTS
+  Target power        60 kW whole engine         Mod II made 62.3 kW
+  Mean pressure       15 MPa                     Mod II maximum
+  Speed               4000 rpm                   Mod II maximum
+  Heater temperature  1093 K (820 C); 650-820 C sensitivity   Mod II tube set point
+  Cooler temperature  330 K                      assumption, not sourced
+  Phase angle         90 deg                     4-cyl Siemens: 180 - 360/4
+  Units               4 cylinder pairs           Mod II layout
+  Regen eff. eps      0.98; 0.95-0.99 sensitivity  assumption; drives answer
+  Working gas         H2, R = 4124 J/kg-K, gamma = 1.4   Mod II used H2
+  Clearance ratios    0.30/31.2 cold, 1.63/31.2 hot      GPU-3
+  kappa               0.3-1.1 swept
+  Heater vol / Vswe   0.4-1.0 swept (GPU-3 ~0.59)
+  Cooler vol / Vswe   0.05-0.3 swept (GPU-3 ~0.11)
+  Regen vol / Vswe    0.4-1.0 swept (GPU-3 ~0.42)
+  Size cap            total swept volume, all units (design decision)
+
+OUTPUTS / PLOTS
+  Efficiency, engine size, hot swept volume per unit, regenerator loss share.
+  Efficiency vs size (cap line, winner circled); efficiency vs each swept
+  variable; winner p-V diagram; efficiency vs heater temperature;
+  efficiency vs eps.
+
+VALIDATION (GPU-3 geometry as 90 deg alpha, H2, 4.13 MPa, 970 K / 300 K, 2503 rpm)
+  Gas mass 0.429 g; pressure 2.58-6.61 MPa; W = 236.5 J/cycle (9.86 kW);
+  eta = 69.07 % at eps = 1; regen mass swing 0.153 g; Q_regen ~ 1476 J.
+  eta vs eps: 66.2 % @ 0.99, 63.6 % @ 0.98, 56.8 % @ 0.95.
+  Real GPU-3 at this point: 3.7 kW at 30.3 % -> Schmidt result is an upper bound.
+
+LIMITATIONS
+  - eps drives the answer: the regenerator moves ~6x the net work, so a
+    3-point drop in eps costs ~7 points of efficiency.
+  - Geometry barely matters with eps assumed (every design is Carnot before
+    the regenerator loss).
+  - Gas choice has no effect unless eps is computed from NTU.
+  - Q_regen is a bolt-on estimate (~27 % above the adiabatic model's own
+    regenerator heat swing on GPU-3).
+  - Missing: non-isothermal working spaces, heater/cooler temperature drops,
+    flow friction, appendix gap, conduction, mechanical friction.
+  - Sweeping kappa assumes separate two-cylinder alpha units; a true Siemens
+    double-acting engine locks kappa near 1.
+
+HISTORY
+  Urieli's ideal adiabatic model and simple-analysis losses were built and
+  validated first, then dropped as too complex to explain in the time
+  available. They remain as cross-checks (see scripts/README.md).

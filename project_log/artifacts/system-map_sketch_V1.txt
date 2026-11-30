@@ -1,0 +1,29 @@
+SYSTEM MAP SKETCH V1 — transcription of system-map_sketch_V1.jpeg
+
+Fuel types considered
+  - Gasoline
+  - Diesel
+  - Ethanol (E85)   [crossed out — dropped]
+
+Brayton cycle block
+  Input:   required power
+  Inside:  pressure ratio (Pr), EGT; regenerator; fuel used
+  Outputs: peak efficiency; minimum power target; engine parameters, EGT
+
+Stirling cycle block
+  Inputs:  required power; input energy
+  Inside:  working fluid (He, H2, air); pressure; delta-T; cooling system;
+           material used (h); regenerator types; fuel used
+  Outputs: peak efficiency; minimum power target; engine parameters
+
+Stirling configuration choice — alpha type
+  - Simplicity
+  - NASA / real-world use
+  - Fits engine form factor
+  - Probably best delta-T
+
+Stirling sweep variables
+  - Working fluid -> specific heat, conductivity, density -> He or H2
+  - Pressure -> bounded by casing and sealing
+  - delta-T -> fuel burned, casing heat transfer
+  - Combustion efficiency

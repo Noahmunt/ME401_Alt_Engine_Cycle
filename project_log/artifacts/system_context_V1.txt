@@ -1,0 +1,129 @@
+PROJECT CONTEXT — ALTERNATIVE ENGINE CYCLES FOR PASSENGER AUTOMOBILES
+Version 1.0 | ME 401 Track D | Collin Bushee, Noah Munt
+
+
+PROJECT IDENTITY
+
+Title:
+Alternative engine cycle viability in automotive applications
+
+Research Question:
+Can alternative engine cycles such as Brayton and Stirling provide
+sufficient efficiency and cost per mile when compared to traditional Otto
+cycles in automotive applications?
+
+Motivation:
+Rising fuel prices make it important to find ways to make transportation
+cheaper and more efficient for the consumer. The Otto cycle has dominated
+the automotive market because it is simple, cheap to produce, and durable.
+Advances in manufacturing, computational analysis, and materials may now
+allow cycles with higher theoretical efficiency to get past the limits that
+kept them out of production cars.
+
+Stakeholder framing:
+The report is written as a feasibility study that could be presented to an
+automotive manufacturer or engineering manager.
+
+
+SYSTEM FRAMING
+
+Application:
+Small-to-midsize passenger sedan, direct drive (no transmission modeled).
+
+Common constraints (applied identically to every cycle):
+  - Power target: 60 kW (Mod II Stirling made 62.3 kW)
+  - Operating conditions: air at sea level
+  - Baseline vehicles: roughly 10-year-old U.S. production engines
+  - Comparison metric: fuel-only cost per unit shaft energy
+  - CO2 / emissions: out of scope
+  - Fuel: any fuel allowed; Stirling burns fuel externally (CNG, etc.)
+
+Early packaging constraints considered during scoping (research outline):
+  - Engine form factor about 4 ft x 4 ft x 4 ft
+  - Engine mass under 500 lb
+  - Crash and safety feasibility
+
+Cycles in scope:
+  - Otto                 baseline / control
+  - Regenerative Brayton alternative 1
+  - Stirling             alternative 2
+  - Diesel               dropped during scoping (scope control)
+
+
+MODEL CHAIN
+
+  [Otto baseline]  --> baseline efficiency at 60 kW, fuel cost
+         |
+         v
+  [Regenerative Brayton] --> efficiency vs PR and TIT, optimal PR, fuel cost
+  [Stirling (Schmidt)]   --> optimal geometry at 60 kW, efficiency, fuel cost
+         |
+         v
+  [Fuel cost comparison] --> $ per unit shaft energy, ranking, recommendation
+
+Otto baseline
+  Inputs:  baseline engines (2018 Toyota 2.5L A25A-FKS, 2014 Mazda 2.0L
+           Skyactiv, 2013 Chevrolet 2.5L Ecotec), compression ratio, fuel
+           type, EPA engine map data, air at sea level
+  Outputs: target power, fuel consumption, efficiency (ideal, peak, part
+           load), losses
+  Approach: use EPA fuel consumption data to find efficiency vs power for
+           the baseline engines; regress and evaluate at the target power.
+
+Regenerative Brayton — closed-loop algebraic solution with loss model
+  Inputs:  target power, fuel (energy density and price), ambient
+           conditions, material temperature limits
+  Swept:   compressor/turbine efficiency, pressure ratio, turbine inlet
+           temperature, regenerator effectiveness
+  Considered, not necessarily modeled: intercooler, two-stage compressor,
+           two-shaft layout (transmission/hybrid dependent)
+  Outputs: efficiency, fuel consumption, optimal pressure ratio, inlet
+           temperature feasibility, part-load efficiency if time allows
+
+Stirling — Schmidt (isothermal) analysis + regenerator effectiveness loss
+  See stirling-model-summary.txt for full equations, inputs, and checks.
+  Optimization goal: peak engine efficiency at the fixed 60 kW target.
+  Fuel-to-heater step: NASA external heat system (burner + preheater)
+  efficiency, multiplied in afterwards.
+
+
+KEY ASSUMPTIONS (running list)
+
+  - Air-standard cycle analysis, constant specific heats (variable
+    properties only if time allows)
+  - Ideal gas working fluid
+  - Steady operation at the design point; part load is secondary
+  - Stirling: isothermal working spaces; regenerator effectiveness assumed
+    (0.98) and reported as a sensitivity
+  - Stirling heater temperature 820 C is a tube-wall value used as the gas
+    temperature (optimistic)
+  - Stirling cooler temperature 330 K is an unsourced assumption
+  - Brayton/Stirling models omit friction, blade gap loss, conduction,
+    flow friction, and mechanical losses
+
+
+KNOWN RISKS AND MITIGATIONS (from project planning)
+
+  1. Limited automotive data for Stirling and Brayton engines.
+     -> Use published prototype data (Mod II, AGT101, Chrysler Turbine
+        Car) and state every assumption where data is missing.
+  2. Ideal-cycle results overstate Stirling and Brayton efficiency.
+     -> Add regenerator effectiveness, component efficiencies, and HX
+        losses; check against literature; account for material limits.
+  3. Scope creep from modeling multiple cycles.
+     -> One common set of constraints for every cycle.
+  4. Learning thermodynamic property tools.
+     -> Start with air-standard constant specific heats.
+
+
+AI COLLABORATION STANDARD
+
+  - Ask clarifying questions before giving solutions.
+  - Point out problems with an idea; be critical but fair.
+  - Give a short explanation and a source for every claim.
+  - Keep explanations simple. Plain pseudocode (INPUT lines, numbered
+    sections, name = formula, PLOT and PRINT blocks) over dense math.
+  - Implement one model section at a time from the team's pseudocode; do
+    not introduce assumptions that are not listed.
+  - Every AI-assisted equation and result must be explainable and
+    reproducible by the authors without AI.
