@@ -28,14 +28,13 @@ The full report and presentation are in [`deliverables/`](deliverables/).
 ---
 ## Purpose of This Repository
 
-This repository holds the code, planning artifacts, and process documentation behind the final report, so that every result can be traced back to its inputs and assumptions.
+This repository holds the code and process documentation behind the final report, so that every result can be traced back to its inputs and assumptions.
 
 | Folder | Contents |
 |--------|----------|
 | [`deliverables/`](deliverables/) | Final report and presentation (PDF) |
-| [`project_log/artifacts/`](project_log/artifacts/) | System context, specification table, system map, model summaries, and research sources |
 | [`project_log/scripts/`](project_log/scripts/) | MATLAB models (every input is set in `project_inputs.m`, and `main.m` runs every file in order) |
-| [`project_log/`](project_log/) | Intent log, AI prompts log, completed session logs, and blank templates |
+| [`project_log/completed_logs/`](project_log/completed_logs/) | AI documentation logs from the course documenter tool (session check-in, one input log per AI use with intent and reflection, and check-out) |
 | [`meta/reflections.md`](meta/reflections.md) | Reflections across sessions |
 
 Before any results were used, each model was checked against a case with a known answer. The Otto and Brayton models were checked against hand calculations, and the Stirling model was checked against the Schmidt analysis of the GPU-3 engine published by Urieli. Every check agreed to within rounding.
@@ -43,4 +42,4 @@ Before any results were used, each model was checked against a case with a known
 ---
 ## Notes on AI-Assisted Development
 
-This project was developed using AI assistance (Anthropic's Claude) for finding and summarizing sources, explaining the Schmidt and ideal adiabatic Stirling models, turning the team's pseudocode into MATLAB code and debugging it, and generating figures. AI was given a system map, assumptions, governing equations, and pseudocode, and was asked to implement one section at a time. All equations, assumptions, and results were reviewed, understood, and verified by the authors, and every numerical result comes from the MATLAB code and its validation cases. The full record of AI use is in [`project_log/AI-prompts-log.md`](project_log/AI-prompts-log.md).
+This project was developed using AI assistance (Anthropic's Claude) for finding and summarizing sources, explaining the Schmidt and ideal adiabatic Stirling models, turning the team's pseudocode into MATLAB code and debugging it, and generating figures. AI was given a system map, assumptions, governing equations, and pseudocode, and was asked to implement one section at a time. All equations, assumptions, and results were reviewed, understood, and verified by the authors, and every numerical result comes from the MATLAB code and its validation cases. The record of AI use is in [`project_log/completed_logs/`](project_log/completed_logs/). These logs were written after the project work was done, as a reflection on how AI was used, and not in real time.
