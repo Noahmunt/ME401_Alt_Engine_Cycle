@@ -1,0 +1,84 @@
+{
+  "intent": "Document prior AI use. Using an LLM to aid in researching, creating a script, and formatting an ME401 heat transfer final project.",
+  "own_understanding": "Using Opus 5.5 and a project tab with the use of context files and memory, I expect to approach the LLM with certain tasks such as building MATLAB code from pseudocode, or finding general sources about a topic.",
+  "inputs": [
+    {
+      "type": "input",
+      "index": 1,
+      "text": "The current project proposal is an analysis of alternative engine cycles/types for use in passenger automobiles. The primary cycles for comparison are the Stirling cycle in addition to the Brayton cycle. We are interested in comparing these cycles to a control of otto or diesel cycle to determine their feasibility. Add this to the project context",
+      "timestamp": "2026-11-29T23:36:48.660637"
+    },
+    {
+      "type": "input",
+      "index": 2,
+      "text": "add the due dates to my calendar",
+      "timestamp": "2026-11-29T23:37:51.012096"
+    },
+    {
+      "type": "input",
+      "index": 3,
+      "text": "Find me sources on otto cycle engines for the scope of our ME401 project",
+      "timestamp": "2026-11-29T23:38:25.911130"
+    },
+    {
+      "type": "input",
+      "index": 4,
+      "text": "find me a soruce on brayton regeneration",
+      "timestamp": "2026-11-29T23:40:05.171003"
+    },
+    {
+      "type": "input",
+      "index": 5,
+      "text": "Brayton cycle equations",
+      "timestamp": "2026-11-29T23:40:10.355597"
+    },
+    {
+      "type": "input",
+      "index": 6,
+      "text": "how should I go about modeling or analyzing Brayton cycle for the scope of this project. I will include the equations for the simplified Brayton cycle as well as the regenerative one since the latter is what has been exclusively used in potential automotive applications. I think this will turn into optimizing the Brayton cycle for use in an automotive application and then comparing that to optimized Stirling cycle in addition to comparing it an otto and diesel basemark",
+      "timestamp": "2026-11-29T23:40:22.422217"
+    },
+    {
+      "type": "input",
+      "index": 7,
+      "text": "Brayton cycle optimization and modeling guide",
+      "timestamp": "2026-11-29T23:41:09.618595"
+    },
+    {
+      "type": "input",
+      "index": 8,
+      "text": "Make a road map for the Braylon cycle optimization",
+      "timestamp": "2026-11-29T23:41:16.496037"
+    },
+    {
+      "type": "input",
+      "index": 9,
+      "text": "what are our inputs and outputs and swept values for the brayton cycle",
+      "timestamp": "2026-11-29T23:41:25.560378"
+    },
+    {
+      "type": "input",
+      "index": 10,
+      "text": "create a psuedocode handoff document that my partner can use to generate code on his end. follow what he did when creating his handoff document. Make it so that AI can take this document and follow its instructions",
+      "timestamp": "2026-11-29T23:43:27.652284"
+    },
+    {
+      "type": "input",
+      "index": 11,
+      "text": "implement the slideshow into the github under the deliverables",
+      "timestamp": "2026-11-29T23:44:48.791906"
+    },
+    {
+      "type": "input",
+      "index": 12,
+      "text": "here is the matlab code.",
+      "timestamp": "2026-11-29T23:45:44.332714"
+    }
+  ],
+  "timestamp": "2026-11-29T23:28:27.059120",
+  "reflection_outcome": "The LLM was really good at finding sources and writing MATLAB code to validate the final project",
+  "reflection_errors": "The LLM could sometimes become bogged down with context and produce unwanted results that conflicted with each other since our project scope continued to evolve",
+  "reflection_surprises": "",
+  "reflection_timestamp": "2026-11-29T23:47:12.093303",
+  "course_title": "Systems Thinking and Open Science"
+}

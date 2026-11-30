@@ -1,0 +1,11 @@
+{
+  "duration_actual": "It felt faster, I had the LLM create a document of all inputs and outputs.",
+  "final_thoughts": "I found it kind of difficult to fully integrate an LLM into my workflow for such a large project. It can become hard to organize all the outputs and gather useful data. Sometimes the LLM produces \"slop\".",
+  "next_start": "",
+  "confidence": "5",
+  "clarity": "4",
+  "support": "5",
+  "timestamp": "2026-11-29T23:48:30.713953",
+  "elapsed_hours": 0.36,
+  "course_title": "Systems Thinking and Open Science"
+}
